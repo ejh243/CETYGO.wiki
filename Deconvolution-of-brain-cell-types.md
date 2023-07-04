@@ -32,6 +32,16 @@ for(method in names(modelBrainCoef)){
 }
 ```
 
+You can then extract the best estimator for each cell type as follows.
+
+```
+
+predPropBest<-cbind(predPropAll[["ANOVA"]][[1]][,c("NeuNNeg_SOX10Neg", "NeuNPos")], predPropAll[["IDOL"]][[5]][,c("NeuNNeg_Sox10Neg_IRF8Pos","NeuNNeg_Sox10Neg_IRF8Neg")], predPropAll[["ANOVA"]][[3]][,c("SATB2Neg", "SATB2Pos")], predPropAll[["ANOVA"]][[6]][,c("NeuNNeg", "NeuNPos_SOX6Pos", "NeuNPos_SOX6Neg")], predPropAll[["IDOL"]][[4]][,"NeuNNeg_SOX10Pos"])
+colnames(predPropBest)[10]<-"NeuNNeg_SOX10Pos"
+```
+
+
+
 ## Pre-trained models
 
 Presently, there is a range of reference DNA methylation profiles available for brain cell types, some of which target overlapping populations of cells, through the use of different FANS gating strategies. Therefore, we have defined multiple combinations of cell types that could serve as a reference panel for the deconvolution of cellular composition of brain DNAm data. In addition there are multiple methodologies for selecting cell specific sites, which is effectively the training component of the algorithm. We have included 10 different pre-trained models for you to apply to your brain DNA methylation data. This includes 5 different reference panels, which consist different combinations of cell types, and up to 2 ways to select the cell-specific sites, either by ANOVA (the classical approach implemented originally in minfi) or IDOL. All these are stored in the R object `modelBrainCoef` which is distributed with the CETYGO package. 
