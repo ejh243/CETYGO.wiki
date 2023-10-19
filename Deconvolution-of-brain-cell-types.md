@@ -108,6 +108,12 @@ Presently, there is a range of reference DNA methylation profiles available for 
 
 Note that panels 4 and 5, contain both SATB2Pos and NeuNPos fractions, that both target excitatory neuronal nuclei. Essentially this means that there may be cells in your bulk tissue that rightly belong to both populations. This direct conflict has a negative effect on the accuracy of the deconvolution of the bulk tissue and we therefore do not recommend the use of these panels for the estimation of neuronal composition. 
 
+## Data availability for brain cell type reference profiles
+
+Given the limitations with GitHub and uploading large files, we took the practical decision to limit the data we distributed with the CETYGO package to the minimal amount needed to implement the deconvolutions we present in this manuscript. Specifically this is the coefficients for the subset of cell-specific sites and these can be found in the `modelBrainCoef` object.
+
+In addition the raw and processed data for the samples generated y our group at the University of Exeter can be downloaded from [GEO](https://www.ncbi.nlm.nih.gov/geo/) under accession number GSE234520. These were augmented with reference profiles from the EpiGABA project, the data for which are available via the synapse platform under accession number [syn7072866](https://www.synapse.org/#!Synapse:syn4588488). 
+
 ## Citation
 
 If you use our pre-trained brain models please cite our [preprint](https://www.biorxiv.org/content/10.1101/2023.06.23.545974v1) as well as the [CETYGO package](https://www.tandfonline.com/doi/full/10.1080/15592294.2022.2137659). 
